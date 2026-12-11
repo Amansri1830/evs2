@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoTrack | Waste Collection Tracking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">♻</span><span>EcoTrack<small>SMART WASTE COLLECTION</small></span></a>
+    <nav><a href="#dashboard">Dashboard</a><a href="#new-request">New request</a><a href="#requests">Tracking</a></nav>
+    <span class="live"><i></i> Prototype mode</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">CLEANER STREETS. SMARTER COLLECTION.</p>
+        <h1>Waste collection,<br><em>without the guesswork.</em></h1>
+        <p class="hero-copy">A simple platform to request pickups, track collection progress and help communities manage waste responsibly.</p>
+        <a class="primary-link" href="#new-request">＋ Create pickup request</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
+        <div class="bin"><span>♻</span></div><div class="leaf leaf-one">✦</div><div class="leaf leaf-two">✦</div>
+        <div class="art-label">TRACK · COLLECT · RECYCLE</div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section">
+      <div class="section-heading"><div><p class="eyebrow">OVERVIEW</p><h2>Collection dashboard</h2></div><span class="date-chip" id="today"></span></div>
+      <div class="stats">
+        <article class="stat-card"><span class="stat-icon mint">▤</span><span class="stat-label">Total requests</span><strong id="totalCount">0</strong><small>All submitted pickups</small></article>
+        <article class="stat-card"><span class="stat-icon amber">◷</span><span class="stat-label">Pending</span><strong id="pendingCount">0</strong><small>Awaiting collection</small></article>
+        <article class="stat-card"><span class="stat-icon blue">↗</span><span class="stat-label">In progress</span><strong id="progressCount">0</strong><small>Currently being handled</small></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><span class="stat-label">Collected</span><strong id="collectedCount">0</strong><small>Completed pickups</small></article>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <section id="new-request" class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">RESIDENT PORTAL</p><h2>Create a pickup request</h2></div><span class="round-icon">＋</span></div>
+        <form id="requestForm">
+          <label for="resident">Resident name</label><input id="resident" name="resident" placeholder="Enter your name" required maxlength="50">
+          <label for="area">Area / street</label><input id="area" name="area" placeholder="e.g. BTM Layout, 2nd Stage" required maxlength="80">
+          <div class="form-row">
+            <div><label for="wasteType">Waste category</label><select id="wasteType" name="wasteType" required><option value="">Select category</option><option>Wet waste</option><option>Dry waste</option><option>Plastic</option><option>E-waste</option><option>Mixed waste</option></select></div>
+            <div><label for="pickupDate">Preferred date</label><input id="pickupDate" name="pickupDate" type="date" required></div>
+          </div>
+          <label for="notes">Additional notes <span class="optional">Optional</span></label><textarea id="notes" name="notes" rows="3" placeholder="Landmark or collection instructions"></textarea>
+          <button class="primary-btn" type="submit">Submit pickup request <span>→</span></button>
+          <p class="form-note">Demo prototype: requests are saved in this browser only.</p>
+        </form>
+      </section>
+
+      <section class="panel info-panel">
+        <p class="eyebrow">HOW IT WORKS</p><h2>From request<br>to collection.</h2>
+        <div class="steps">
+          <div class="step"><span>01</span><div><strong>Resident submits</strong><p>Enter location, waste category and preferred date.</p></div></div>
+          <div class="step"><span>02</span><div><strong>System records</strong><p>The request appears in the tracking dashboard.</p></div></div>
+          <div class="step"><span>03</span><div><strong>Collector updates</strong><p>Collection staff update the pickup status.</p></div></div>
+          <div class="step"><span>04</span><div><strong>Admin monitors</strong><p>Progress and collection totals are visible at a glance.</p></div></div>
+        </div>
+        <div class="tip"><span>♻</span><p><strong>Sort before pickup</strong><br>Separating wet, dry and electronic waste supports safer disposal and recycling.</p></div>
+      </section>
+    </section>
+
+    <section id="requests" class="section requests-section">
+      <div class="section-heading"><div><p class="eyebrow">LIVE TRACKING</p><h2>Pickup requests</h2></div><div class="filters"><input id="searchInput" placeholder="Search name or area…" aria-label="Search requests"><select id="statusFilter" aria-label="Filter by status"><option value="All">All statuses</option><option>Pending</option><option>In Progress</option><option>Collected</option></select></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Request ID</th><th>Resident / area</th><th>Waste type</th><th>Pickup date</th><th>Status</th><th>Update status</th></tr></thead><tbody id="requestRows"></tbody></table><div id="emptyState" class="empty" hidden>No requests found. Create a pickup request to get started.</div></div>
+      <p class="table-note">Collector simulation: use the final column to update a request's collection status.</p>
+    </section>
+
+    <footer><span>♻ EcoTrack</span><span>BCS508 · Environmental Studies and E-Waste Management</span><span>Student project prototype</span></footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
